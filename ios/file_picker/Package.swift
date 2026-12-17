@@ -11,21 +11,16 @@ let package = Package(
     products: [
         .library(name: "file-picker", targets: ["file_picker"])
     ],
-    dependencies: [
-        .package(url: "https://github.com/zhangao0086/DKImagePickerController", branch: "4.3.9")
-    ],
+    dependencies: [],
     targets: [
         .target(
             name: "file_picker",
-            dependencies: [
-                .product(name: "DKImagePickerController", package: "DKImagePickerController")
-            ],
+            dependencies: [],
             resources: [
                 .process("PrivacyInfo.xcprivacy")
             ],
             cSettings: [
                 .headerSearchPath("include/file_picker"),
-                .define("PICKER_MEDIA"),
                 .define("PICKER_AUDIO"),
                 .define("PICKER_DOCUMENT")
             ]
